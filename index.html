@@ -2,160 +2,107 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title>Safwan | AI and Machine Learning Portfolio</title>
-  <meta name="description" content="Portfolio of Shaik Shah Ali Safwan, MSc Artificial Intelligence student at Heriot-Watt University Dubai: machine learning projects, research results, publication and contact.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7f9">
-  <meta name="robots" content="index, follow">
+  <title>Shaik Shah Ali Safwan | MSc Artificial Intelligence portfolio</title>
+  <meta name="description" content="Portfolio of Shaik Shah Ali Safwan, MSc Artificial Intelligence student at Heriot-Watt University Dubai: machine learning projects, research results, publication and contact.">
+  <link rel="canonical" href="https://safwannxyz.github.io/">
   <meta property="og:url" content="https://safwannxyz.github.io/">
-  <meta property="og:title" content="Safwan | AI and Machine Learning Portfolio">
+  <meta property="og:title" content="Shaik Shah Ali Safwan | MSc Artificial Intelligence portfolio">
   <meta property="og:description" content="Portfolio of Shaik Shah Ali Safwan, MSc Artificial Intelligence student at Heriot-Watt University Dubai: machine learning projects, research results, publication and contact.">
   <meta property="og:type" content="website">
-  <meta property="twitter:card" content="summary">
-  <link rel="canonical" href="https://safwannxyz.github.io/">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1016" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230b6e5f'/%3E%3Ctext x='50' y='68' font-size='56' font-weight='700' fill='white' text-anchor='middle' font-family='system-ui, sans-serif'%3ES%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = stored || (prefersDark ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = theme === 'dark' ? '#0a1016' : '#f6f7f9';
+    })();
+  </script>
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script src="data/data.js" defer></script>
-  <script src="assets/js/charts.js" defer></script>
-  <script src="assets/js/app.js" defer></script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b6e5f'/%3E%3Ctext x='32' y='38' font-family='system-ui, sans-serif' font-size='24' fill='%23ffffff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-  <a href="#main" class="skip-link">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header>
-    <nav aria-label="Main navigation">
-      <a href="#hero" class="brand">Safwan</a>
-      <div class="nav-links">
-        <a href="#about" aria-current="page">About</a>
+    <nav class="wrap">
+      <span class="brand">Safwan</span>
+      <div class="nav-links" role="navigation" aria-label="Main navigation">
+        <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#results">Results</a>
         <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
       </div>
-      <button type="button" class="theme-toggle" data-theme="light" aria-label="Switch to dark theme">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <circle cx="10" cy="10" r="6" fill="currentColor"/>
-          <g opacity="0.3">
-            <circle cx="10" cy="10" r="3"/>
-            <path d="M3.3 10.8l5.1 5.1L16.7 3.3z"/>
-          </g>
-        </svg>
+      <button class="theme-toggle" aria-label="Switch to dark theme" title="Switch theme">
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </nav>
   </header>
-  <main id="main">
+  <main id="main" class="wrap">
     <section id="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-content">
-            <p class="eyebrow mono">MSc ARTIFICIAL INTELLIGENCE, HERIOT-WATT UNIVERSITY DUBAI</p>
-            <h1><span data-headline></span></h1>
-            <p class="summary" data-summary></p>
-            <p class="status" data-status></p>
-            <div class="buttons">
-              <a href="#projects" class="btn btn-primary">View projects</a>
-              <a href="assets/Safwan_Resume.pdf" download class="btn btn-ghost">Download CV</a>
-            </div>
-            <p class="location" data-location></p>
-          </div>
-          <div class="hero-stats" data-stats></div>
-        </div>
-        <div class="hero-bg"></div>
-      </div>
+      <div data-slot="hero"></div>
     </section>
     <section id="about">
-      <div class="container">
-        <p class="eyebrow">About</p>
-        <h2>Baselines first, then claims</h2>
-        <div class="about-grid">
-          <div class="about-content">
-            <ul class="approach-list">
-              <li data-approach></li>
-              <li data-approach></li>
-              <li data-approach></li>
-            </ul>
-          </div>
-          <div class="about-meta" data-meta></div>
-        </div>
-      </div>
+      <div data-slot="about"></div>
     </section>
     <section id="projects">
-      <div class="container">
-        <p class="eyebrow">Projects</p>
-        <h2>Things I have built and tested</h2>
-        <div class="filters" data-filters></div>
-        <div class="project-grid" data-projects></div>
-      </div>
+      <div data-slot="projects"></div>
     </section>
     <section id="results">
-      <div class="container">
-        <p class="eyebrow">Results</p>
-        <h2><span data-results-title></span></h2>
-        <p class="lead" data-results-lead></p>
-        <div class="results-grid">
-          <div class="results-cards" data-results-cards></div>
-          <div class="charts-wrapper">
-            <div class="chart-card" data-chartA></div>
-            <div class="chart-card" data-chartB></div>
-          </div>
-          <div class="results-takeaway" data-takeaway></div>
-          <div class="publication-card" data-publication></div>
-        </div>
-      </div>
+      <div data-slot="results"></div>
     </section>
     <section id="skills">
-      <div class="container">
-        <p class="eyebrow">Skills</p>
-        <h2>Tools I can use today</h2>
-        <div class="skills-grid" data-skills></div>
-        <p class="skills-note" data-skills-note></p>
-        <h3>Learning now</h3>
-        <div class="learning-chips" data-learning></div>
-        <p class="learning-note" data-learning-note></p>
-      </div>
+      <div data-slot="skills"></div>
     </section>
     <section id="experience">
-      <div class="container">
-        <p class="eyebrow">Experience and education</p>
-        <h2>Where I have worked and studied</h2>
-        <div class="experience-grid">
-          <div class="exp-left" data-exp-work></div>
-          <div class="exp-right" data-education></div>
-        </div>
-        <div class="awards-section" data-awards></div>
-      </div>
+      <div data-slot="experience"></div>
     </section>
     <section id="contact">
-      <div class="container">
-        <p class="eyebrow">Contact</p>
-        <h2>Get in touch</h2>
-        <p data-contact-text></p>
-        <div class="contact-buttons">
-          <a href="mailto:safwannxyz@gmail.com" class="btn btn-primary">Email me</a>
-          <a href="https://www.linkedin.com/in/safwannxyz" class="btn btn-ghost" aria-label="LinkedIn profile">LinkedIn</a>
-          <a href="https://github.com/safwannxyz" class="btn btn-ghost" aria-label="GitHub profile">GitHub</a>
-          <a href="assets/Safwan_Resume.pdf" download class="btn btn-ghost">Download CV</a>
-        </div>
-        <p class="public-repos" data-public-repos></p>
-      </div>
+      <div data-slot="contact"></div>
     </section>
   </main>
   <footer>
-    <div class="container footer-grid">
-      <div class="footer-left">
-        Built by Safwan. Static site, no trackers.
-      </div>
-      <div class="footer-right">
-        <span data-last-updated></span>
-        <a href="https://github.com/safwannxyz/safwannxyz.github.io" class="source-link">Source on GitHub</a>
-      </div>
+    <div class="wrap footer-grid">
+      <p>Built by Safwan. Static site, no trackers.</p>
+      <p>Last updated <span data-last-updated></span> / <a class="source-link" href="https://github.com/safwannxyz/safwannxyz.github.io" target="_blank" rel="noopener noreferrer">Source on GitHub</a></p>
     </div>
   </footer>
-  <noscript>
-    <div class="noscript">
-      <p>JavaScript is disabled. This site uses charts and interactive filtering. View the static content above.</p>
-    </div>
-  </noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shaik Shah Ali Safwan",
+    "url": "https://safwannxyz.github.io/",
+    "jobTitle": "MSc Artificial Intelligence student",
+    "email": "safwannxyz@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dubai",
+      "addressCountry": "AE"
+    },
+    "sameAs": [
+      "https://github.com/safwannxyz",
+      "https://www.linkedin.com/in/safwannxyz"
+    ],
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Heriot-Watt University Dubai" },
+      { "@type": "CollegeOrUniversity", "name": "Brindavan Institute of Technology and Science" }
+    ],
+    "knowsAbout": ["Python", "Java", "JavaScript", "SQL", "scikit-learn", "TensorFlow/Keras", "CNNs", "classification", "clustering", "model evaluation", "data preprocessing", "NLP", "Spring Boot", "REST APIs", "JWT authentication", "React.js", "HTML5", "CSS3", "Flask", "MySQL", "MongoDB", "Git", "GitHub", "Postman", "Maven", "VS Code", "Jupyter Notebook"]
+  }
+  </script>
+  <noscript class="noscript" style="padding:24px;text-align:center;background:#fff3cd;border:1px solid #ffeeba;color:#856404;margin:24px;border-radius:8px;">This page needs JavaScript to render content. Please enable JavaScript in your browser settings.</noscript>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="data/data.js" defer></script>
+  <script src="assets/js/charts.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>

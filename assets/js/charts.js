@@ -1,49 +1,82 @@
-(function() {
-  'use strict';
-
-  var charts = [];
-
-  function cssVar(name, fallback) {
-    var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    return value || fallback;
+(function () {
+  function getCSS(varName) {
+    return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
   }
-
-  function rgba(hex, alpha) {
-    var h = String(hex).replace('#', '').trim();
-    if (h.length === 3) {
-      h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  function makeDataset(chartDef, type) {
+    var labels = chartDef.labels;
+    var values = chartDef.values;
+    var highlight = chartDef.highlight || [];
+    var warn = chartDef.warn || [];
+    var baseline = chartDef.baseline || [];
+    var accent = getCSS('--accent');
+    var warnColor = getCSS('--warn');
+    var muted = getCSS('--muted');
+    var surface2 = getCSS('--surface-2');
+    var border = getCSS('--border');
+    var isChartA = type === 'A';
+    var bg = [];
+    var borderArr = [];
+    var borderWidth = [];
+    for (var i = 0; i < values.length; i++) {
+      if (highlight.includes(i)) {
+        bg.push(accent);
+        borderArr.push(accent);
+        borderWidth.push(0);
+      } else if (warn.includes(i)) {
+        bg.push(warnColor);
+        borderArr.push(warnColor);
+        borderWidth.push(0);
+      } else if (baseline.includes(i)) {
+        bg.push(muted + '99');
+        borderArr.push(muted);
+        borderWidth.push(0);
+      } else if (isChartA) {
+        bg.push(accent + 'A6');
+        borderArr.push(accent);
+        borderWidth.push(0);
+      } else {
+        bg.push(surface2);
+        borderArr.push(border);
+        borderWidth.push(1);
+      }
     }
-    var n = parseInt(h, 16);
-    if (h.length !== 6 || isNaN(n)) {
-      return hex;
-    }
-    var r = (n >> 16) & 255;
-    var g = (n >> 8) & 255;
-    var b = n & 255;
-    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
-  }
-
-  function readColors() {
     return {
-      accent: cssVar('--accent', '#0b6e5f'),
-      muted: cssVar('--muted', '#55606e'),
-      grid: cssVar('--grid', 'rgba(13,21,32,0.07)'),
-      border: cssVar('--border', '#dfe4ea'),
-      warn: cssVar('--warn', '#b45309')
+      labels: labels,
+      datasets: [{
+        data: values,
+        backgroundColor: bg,
+        borderColor: borderArr,
+        borderWidth: borderWidth,
+        borderRadius: 6,
+        barPercentage: 0.6,
+        categoryPercentage: 0.8
+      }]
     };
   }
-
-  function baseOptions(colors) {
+  function makeOptions(title, subtitle) {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var gridColor = getCSS('--border');
+    var tickColor = getCSS('--muted');
+    var fontFamily = getCSS('--font-mono').split(',')[0].replace(/"/g, '').trim();
     return {
       responsive: true,
       maintainAspectRatio: false,
-      animation: { duration: 450, easing: 'easeOutQuart' },
+      animation: { duration: reduced ? 0 : 500 },
       plugins: {
         legend: { display: false },
+        title: { display: false },
         tooltip: {
+          enabled: true,
+          backgroundColor: getCSS('--surface'),
+          titleColor: getCSS('--text'),
+          bodyColor: getCSS('--text'),
+          borderColor: gridColor,
+          borderWidth: 1,
+          padding: 10,
+          displayColors: false,
           callbacks: {
-            label: function(context) {
-              return Number(context.parsed.y).toFixed(1) + '%';
+            label: function (ctx) {
+              return (ctx.parsed.y * 100).toFixed(1) + '%';
             }
           }
         }
@@ -51,121 +84,82 @@
       scales: {
         x: {
           grid: { display: false },
-          border: { color: colors.border },
-          ticks: { color: colors.muted, font: { size: 11 } }
+          ticks: { color: tickColor, font: { family: fontFamily, size: 11 } }
         },
         y: {
-          beginAtZero: true,
-          max: 100,
-          grid: { color: colors.grid },
-          border: { display: false },
+          min: 0, max: 1,
+          grid: { color: gridColor, drawBorder: false },
           ticks: {
-            color: colors.muted,
-            font: { size: 11 },
-            callback: function(value) {
-              return value + '%';
-            }
+            color: tickColor,
+            font: { family: fontFamily, size: 11 },
+            stepSize: 0.25,
+            callback: function (v) { return (v * 100) + '%'; }
           }
         }
       }
     };
   }
-
-  function barColors(values, colors, highlight, warn, baseline) {
-    if (typeof baseline === 'number') {
-      baseline = [baseline];
-    }
-    return values.map(function(_, i) {
-      if (warn && warn.indexOf(i) !== -1) {
-        return colors.warn;
-      }
-      if (highlight && highlight.indexOf(i) !== -1) {
-        return colors.accent;
-      }
-      if (baseline && baseline.indexOf(i) !== -1) {
-        return rgba(colors.muted, 0.55);
-      }
-      return rgba(colors.accent, 0.62);
-    });
-  }
-
-  function destroyCharts() {
-    charts.forEach(function(chart) {
-      chart.destroy();
-    });
-    charts = [];
-  }
-
-  function draw(results) {
-    if (typeof window.Chart === 'undefined') {
-      return false;
-    }
-    var canvasA = document.querySelector('[data-chartA] canvas');
-    var canvasB = document.querySelector('[data-chartB] canvas');
-    if (!canvasA || !canvasB) {
-      return false;
-    }
-
-    destroyCharts();
-    var colors = readColors();
-    var a = results.chartA;
-    var b = results.chartB;
-
-    charts.push(new window.Chart(canvasA, {
-      type: 'bar',
-      data: {
-        labels: a.labels,
-        datasets: [{
-          label: a.title,
-          data: a.values.map(function(v) { return v * 100; }),
-          backgroundColor: barColors(a.values, colors, a.highlight, null, a.baseline),
-          borderRadius: 6,
-          maxBarThickness: 88
-        }]
-      },
-      options: baseOptions(colors)
-    }));
-
-    charts.push(new window.Chart(canvasB, {
-      type: 'bar',
-      data: {
-        labels: b.labels,
-        datasets: [{
-          label: b.title,
-          data: b.values.map(function(v) { return v * 100; }),
-          backgroundColor: barColors(b.values, colors, b.highlight, b.warn, b.baseline),
-          borderRadius: 6,
-          maxBarThickness: 64
-        }]
-      },
-      options: baseOptions(colors)
-    }));
-
-    return true;
-  }
-
-  function showFallback() {
-    document.querySelectorAll('.chart-container').forEach(function(container) {
-      container.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">' +
-        'Chart.js could not load (no network). The same numbers are in the table below.</p>';
-    });
-  }
-
-  function initCharts(results) {
-    if (!results) {
+  var chartA = null;
+  var chartB = null;
+  var chartResults = null;
+  window.initCharts = function (results) {
+    chartResults = results;
+    if (typeof Chart !== 'function') {
+      var boxes = document.querySelectorAll('.chart-box');
+      boxes.forEach(function (box) {
+        var msg = document.createElement('p');
+        msg.style.color = 'var(--muted)';
+        msg.style.fontSize = '0.85rem';
+        msg.textContent = 'Interactive charts need a network connection. The values are in the table below.';
+        box.replaceWith(msg);
+      });
       return;
     }
-    window.__chartResults = results;
-    if (!draw(results)) {
-      showFallback();
+    var ctxA = document.getElementById('chartAcc');
+    var ctxB = document.getElementById('chartGen');
+    if (ctxA) {
+      chartA = new Chart(ctxA, { type: 'bar', data: makeDataset(results.chartA, 'A'), options: makeOptions(results.chartA.title, results.chartA.subtitle) });
     }
-  }
-
-  document.addEventListener('theme-changed', function() {
-    if (window.__chartResults) {
-      draw(window.__chartResults);
+    if (ctxB) {
+      chartB = new Chart(ctxB, { type: 'bar', data: makeDataset(results.chartB, 'B'), options: makeOptions(results.chartB.title, results.chartB.subtitle) });
     }
-  });
-
-  window.initCharts = initCharts;
+  };
+  window.updateChartsTheme = function () {
+    if (!chartA || !chartB || !chartResults) return;
+    var results = chartResults;
+    var accent = getCSS('--accent');
+    var warnColor = getCSS('--warn');
+    var muted = getCSS('--muted');
+    var surface2 = getCSS('--surface-2');
+    var border = getCSS('--border');
+    var gridColor = getCSS('--border');
+    var tickColor = getCSS('--muted');
+    var dataA = chartA.data.datasets[0].data;
+    var dataB = chartB.data.datasets[0].data;
+    chartA.data.datasets[0].backgroundColor.forEach(function (_, i) {
+      var hA = results.chartA.highlight || [];
+      var bA = results.chartA.baseline || [];
+      if (hA.includes(i)) chartA.data.datasets[0].backgroundColor[i] = accent;
+      else if (bA.includes(i)) chartA.data.datasets[0].backgroundColor[i] = muted + '99';
+      else chartA.data.datasets[0].backgroundColor[i] = accent + 'A6';
+      chartA.data.datasets[0].borderColor[i] = hA.includes(i) || bA.includes(i) ? chartA.data.datasets[0].backgroundColor[i] : accent;
+    });
+    chartB.data.datasets[0].backgroundColor.forEach(function (_, i) {
+      var hB = results.chartB.highlight || [];
+      var wB = results.chartB.warn || [];
+      if (hB.includes(i)) chartB.data.datasets[0].backgroundColor[i] = accent;
+      else if (wB.includes(i)) chartB.data.datasets[0].backgroundColor[i] = warnColor;
+      else chartB.data.datasets[0].backgroundColor[i] = surface2;
+      chartB.data.datasets[0].borderColor[i] = hB.includes(i) || wB.includes(i) ? chartB.data.datasets[0].backgroundColor[i] : border;
+      chartB.data.datasets[0].borderWidth[i] = hB.includes(i) || wB.includes(i) ? 0 : 1;
+    });
+    chartA.options.scales.y.grid.color = gridColor;
+    chartA.options.scales.x.ticks.color = tickColor;
+    chartA.options.scales.y.ticks.color = tickColor;
+    chartB.options.scales.y.grid.color = gridColor;
+    chartB.options.scales.x.ticks.color = tickColor;
+    chartB.options.scales.y.ticks.color = tickColor;
+    chartA.update('none');
+    chartB.update('none');
+  };
 })();
